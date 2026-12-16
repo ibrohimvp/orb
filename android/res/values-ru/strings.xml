@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Запуск...</string>
+    <string name="waiting_pc">Ожидание компьютера</string>
+    <string name="pc_connected">Компьютер подключён</string>
+    <string name="pc_disconnected">Компьютер отключён, ожидание</string>
+    <string name="socket_error">Ошибка сокета: %1$s</string>
+    <string name="camera_busy">Камера занята другим приложением</string>
+    <string name="streaming">Передача: камера %1$s, %2$dx%3$d</string>
+    <string name="notif_text">Камера готова для компьютера</string>
+    <string name="hint">Подключите телефон к компьютеру по USB и откройте Orb на компьютере. Это окно можно закрыть или выключить экран: камера продолжит работать в фоне.</string>
+    <string name="service_stopped">Служба остановлена</string>
+    <string name="stop_service">Остановить службу</string>
+    <string name="start_service">Запустить службу</string>
+    <string name="no_camera_perm">Разрешение на камеру не выдано</string>
+</resources>

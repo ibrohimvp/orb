@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="starting">Ishga tushmoqda...</string>
+    <string name="waiting_pc">Kompyuter kutilmoqda</string>
+    <string name="pc_connected">Kompyuter ulandi</string>
+    <string name="pc_disconnected">Kompyuter uzildi, kutilmoqda</string>
+    <string name="socket_error">Socket xatosi: %1$s</string>
+    <string name="camera_busy">Kamera boshqa ilovada band</string>
+    <string name="streaming">Uzatilmoqda: kamera %1$s, %2$dx%3$d</string>
+    <string name="notif_text">Kamera kompyuter uchun tayyor</string>
+    <string name="hint">Telefonni USB orqali kompyuterga ulang va kompyuterda Orb dasturini oching. Bu oynani yopish yoki ekranni o\'chirish mumkin: kamera fonda ishlayveradi.</string>
+    <string name="service_stopped">Xizmat to\'xtatilgan</string>
+    <string name="stop_service">Xizmatni to\'xtatish</string>
+    <string name="start_service">Xizmatni ishga tushirish</string>
+    <string name="no_camera_perm">Kamera ruxsati berilmadi</string>
+</resources>

@@ -1,0 +1,32 @@
+# Signing key and its password: NEVER commit these
+*.jks
+*.keystore
+keystore-password.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Per-machine runtime settings
+pc/config.json
+pc/presets.json
+data/
+
+# Build output
+build/
+android/build/
+*.apk
+*.exe
+*.zip
+
+# Personal photos and test recordings
+*.jpg
+*.jpeg
+*.dng
+*.mp4
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
