@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 import usbmux
 from i18n import LANGS, lang, set_lang, tr, tr_phone
 
-VERSION = "0.3"
+VERSION = "0.4"
 FROZEN = getattr(sys, "frozen", False)
 # APP_DIR: program files (adb, apk, icon). DATA_DIR: settings.
 APP_DIR = Path(sys.executable).resolve().parent if FROZEN else Path(__file__).resolve().parent
