@@ -42,13 +42,19 @@ T = {
     # adb and connection
     "adb not found": ("adb не найден", "adb topilmadi"),
     "Allow USB debugging on the phone": ("Разрешите отладку по USB на телефоне", "Telefonda USB debugging ruxsatini tasdiqlang"),
-    "Phone not found (check the USB cable and USB debugging)": (
-        "Телефон не найден (проверьте USB-кабель и отладку по USB)",
-        "Telefon topilmadi (USB kabel va USB debugging'ni tekshiring)"),
+    "Phone not found. Android: check the USB cable and USB debugging. iPhone: install Apple Devices (or iTunes) and tap Trust on the phone": (
+        "Телефон не найден. Android: проверьте USB-кабель и отладку по USB. iPhone: установите Apple Devices (или iTunes) и нажмите «Доверять» на телефоне",
+        "Telefon topilmadi. Android: USB kabel va USB debugging'ni tekshiring. iPhone: Apple Devices (yoki iTunes) o'rnating va telefonda «Ishonish»ni bosing"),
     "Orb app is not installed on the phone: install it from the Files section": (
         "Приложение Orb не установлено на телефоне: установите его в разделе «Файлы»",
         "Telefonda Orb ilovasi o'rnatilmagan: Fayllar bo'limidan o'rnating"),
     "Phone ready": ("Телефон готов", "Telefon tayyor"),
+    "iPhone found: open the Orb app on it and keep it on the screen": (
+        "iPhone найден: откройте на нём приложение Orb и держите его на экране",
+        "iPhone topildi: undagi Orb ilovasini oching va ekranda ochiq qoldiring"),
+    "Connected: {model} (iOS {ios})": ("Подключено: {model} (iOS {ios})", "Ulandi: {model} (iOS {ios})"),
+    "Phone is hot": ("Телефон нагрелся", "Telefon qizib ketdi"),
+    "Tele": ("Теле", "Tele"),
     "Connected": ("Подключено", "Ulandi"),
     "Connection lost, reconnecting...": ("Связь потеряна, переподключение...", "Aloqa uzildi, qayta ulanmoqda..."),
     "Waiting for phone...": ("Ожидание телефона...", "Telefon kutilmoqda..."),

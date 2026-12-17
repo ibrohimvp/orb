@@ -1,0 +1,10 @@
+"starting" = "Ishga tushmoqda...";
+"waiting_pc" = "Kompyuter kutilmoqda";
+"pc_connected" = "Kompyuter ulandi";
+"pc_disconnected" = "Kompyuter uzildi, kutilmoqda";
+"streaming" = "Uzatilmoqda: {0} · {1} fps";
+"camera_busy" = "Kamera boshqa ilovada band";
+"no_camera_perm" = "Kamera ruxsati berilmadi. Sozlamalar › Orb bo'limida ruxsat bering.";
+"hint" = "iPhone'ni USB kabel orqali kompyuterga ulang va kompyuterda Orb dasturini oching. Bu ilovani ekranda ochiq qoldiring: ilova fonga o'tsa, iOS kamerani to'xtatadi. Batareyani tejash uchun “Ekranni xiralashtirish” tugmasini bosing.";
+"dim" = "Ekranni xiralashtirish";
+"tap_to_wake" = "Ekranni yoqish uchun bosing";

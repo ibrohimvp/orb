@@ -1,0 +1,10 @@
+"starting" = "Starting...";
+"waiting_pc" = "Waiting for the PC";
+"pc_connected" = "PC connected";
+"pc_disconnected" = "PC disconnected, waiting";
+"streaming" = "Streaming: {0} · {1} fps";
+"camera_busy" = "Camera is busy in another app";
+"no_camera_perm" = "Camera permission was not granted. Allow it in Settings › Orb.";
+"hint" = "Connect the iPhone to the PC with a USB cable and open Orb on the PC. Keep this app open on the screen: iOS stops the camera when the app is in the background. Use “Dim screen” to save battery.";
+"dim" = "Dim screen";
+"tap_to_wake" = "Tap to turn the screen back on";

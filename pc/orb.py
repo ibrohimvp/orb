@@ -1,7 +1,8 @@
-"""Orb - full manual control of an Android phone camera from the PC.
+"""Orb - full manual control of a phone camera (Android or iPhone) from the PC.
 
-The Orb phone app (package uz.procam) runs on the phone. This program connects to it
-through adb forward over two channels: an H.264 video stream and a JSON control channel.
+The Orb phone app runs on the phone. This program connects to it over USB on two channels:
+an H.264 video stream and a JSON control channel. Android: through adb forward.
+iPhone: through Apple's usbmuxd (Apple Devices / iTunes), straight to the app's TCP ports.
 """
 import json
 import math
@@ -26,6 +27,7 @@ from PySide6.QtWidgets import (
     QSizePolicy, QSlider, QStackedWidget, QToolButton, QVBoxLayout, QWidget,
 )
 
+import usbmux
 from i18n import LANGS, lang, set_lang, tr, tr_phone
 
 VERSION = "0.3"
@@ -78,16 +80,34 @@ def adb(*args, timeout=15):
         return 1, str(e)
 
 
+# How to reach the phone: ("adb", None) - localhost ports forwarded by adb, ("ios", device id) - usbmuxd.
+LINK = ("adb", None)
+
+
+def open_channel(port, timeout=3):
+    kind, dev = LINK
+    if kind == "ios":
+        return usbmux.connect(dev, port, timeout)
+    return socket.create_connection(("127.0.0.1", port), timeout=timeout)
+
+
 def prepare_phone():
     """Checks that a phone is connected, forwards the ports and starts the phone service."""
+    global LINK
     if os.environ.get("ORB_NO_ADB"):
+        LINK = ("adb", None)
         return True, "adb skipped"
+    iphones = usbmux.devices()
+    if iphones:
+        LINK = ("ios", iphones[0][0])
+        return True, tr("Phone ready")
+    LINK = ("adb", None)
     adb("start-server", timeout=30)  # the first adb start can take a few seconds
     code, out = adb("get-state", timeout=8)
     if code != 0 or "device" not in out:
         if "unauthorized" in out:
             return False, tr("Allow USB debugging on the phone")
-        return False, tr("Phone not found (check the USB cable and USB debugging)")
+        return False, tr("Phone not found. Android: check the USB cable and USB debugging. iPhone: install Apple Devices (or iTunes) and tap Trust on the phone")
     code, out = adb("shell", "pm", "path", PKG)
     if "package:" not in out:
         return False, tr("Orb app is not installed on the phone: install it from the Files section")
@@ -150,7 +170,9 @@ def save_json(path, data):
 
 
 def camera_label(cam, cams):
-    if cam.get("facing") == "front":
+    if cam.get("kind"):
+        name = cam["kind"]
+    elif cam.get("facing") == "front":
         name = "Front"
     else:
         backs = [c for c in cams if c.get("facing") == "back" and not c.get("logical")]
@@ -167,6 +189,8 @@ def camera_label(cam, cams):
         else:
             name = "Depth/auxiliary"
     mp = cam["pixels"][0] * cam["pixels"][1] / 1e6 if cam.get("pixels") else 0
+    if cam.get("focal_eq"):   # iPhone: 35 mm equivalent
+        return f"{tr(name)} · {mp:.0f} MP · {cam.get('focal', 0):.0f} mm"
     return f"{tr(name)} · {mp:.0f} MP · {cam.get('focal', 0):.2f} mm"
 
 
@@ -240,8 +264,13 @@ class ControlClient(QThread):
                 time.sleep(2)
                 continue
             try:
-                s = socket.create_connection(("127.0.0.1", CTRL_PORT), timeout=3)
+                s = open_channel(CTRL_PORT)
             except OSError:
+                if LINK[0] == "ios":
+                    msg = tr("iPhone found: open the Orb app on it and keep it on the screen")
+                    if msg != last_msg:
+                        self.link.emit(False, msg)
+                        last_msg = msg
                 time.sleep(1)
                 continue
             s.settimeout(None)
@@ -584,7 +613,7 @@ class VideoClient(QThread):
     def run(self):
         while self.running:
             try:
-                s = socket.create_connection(("127.0.0.1", VIDEO_PORT), timeout=3)
+                s = open_channel(VIDEO_PORT)
             except OSError:
                 time.sleep(1)
                 continue
@@ -833,6 +862,8 @@ def find_icon_file():
 
 def camera_kind(cam, cams):
     """English name of the camera type (not translated)."""
+    if cam.get("kind"):
+        return cam["kind"]
     if cam.get("facing") == "front":
         return "Front"
     backs = [c for c in cams if c.get("facing") == "back" and not c.get("logical")]
@@ -2231,6 +2262,9 @@ class MainWindow(QMainWindow):
             entries.append(("1×", main["id"], 1.0))
             if (main.get("zoom") or [1, 1])[1] >= 2:
                 entries.append(("2×", main["id"], 2.0))
+        for k, c in kinds:
+            if k == "Tele" and main and main.get("focal"):
+                entries.append((f"{c.get('focal', 0) / main['focal']:.0f}×", c["id"], 1.0))
         entries += [(tr("Macro"), c["id"], 1.0) for k, c in kinds if k == "Macro"]
         entries += [(tr("Front"), c["id"], 1.0) for k, c in kinds if k == "Front"]
         for text, cid, zoom in entries:
@@ -2415,8 +2449,11 @@ class MainWindow(QMainWindow):
         if t == "caps":
             self.caps = m
             self.cams = [c for c in m.get("cameras", []) if not c.get("logical")]
-            self.link_label.setText(tr("Connected: {model} (Android {android})", model=m.get("model"),
-                                       android=m.get("android")))
+            if m.get("platform") == "ios":
+                self.link_label.setText(tr("Connected: {model} (iOS {ios})", model=m.get("model"), ios=m.get("ios")))
+            else:
+                self.link_label.setText(tr("Connected: {model} (Android {android})", model=m.get("model"),
+                                           android=m.get("android")))
             self.dev_chip.setText(f"●  {m.get('model', '')} · USB")
             self.updating = True
             self.cam_combo.clear()
@@ -2538,7 +2575,12 @@ class MainWindow(QMainWindow):
         else:
             self.live_chip.hide()
         if s.get("battery", -1) >= 0:
-            self.bat_chip.setText(f"{s['battery']}%  ·  {s.get('battery_temp', 0):.0f}°C")
+            if "battery_temp" in s:
+                self.bat_chip.setText(f"{s['battery']}%  ·  {s.get('battery_temp', 0):.0f}°C")
+            elif s.get("thermal") in ("serious", "critical"):
+                self.bat_chip.setText(f"{s['battery']}%  ·  {tr('Phone is hot')}")
+            else:
+                self.bat_chip.setText(f"{s['battery']}%")
             self.bat_chip.show()
         v = self.vinfo
         if v:
